@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Environment Program - Earth Week 2026</title>
+    <meta name="description" content="Join the Bharat Environment Program for Earth Week 2026. Participate in the Wall of Commitment, Cleanliness Drive, Zero Waste Campaign, Green Tech Challenge, and Educational Outreach.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f85001;
+            --secondary: #eca734;
+            --dark: #121f28;
+            --light: #fcfbfc;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-main: #ffffff;
+            --text-muted: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Reusable Classes */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--light);
+            text-decoration: none;
+            background: linear-gradient(135deg, #c840d4, #e970f7, #f7b5fd);
+            background-size: 200% auto;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.5s;
+            box-shadow: 0 4px 15px rgba(233, 112, 247, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-position: right center;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(233, 112, 247, 0.6);
+            transform: scale(1.05);
+        }
+
+        .btn-alt {
+            background: linear-gradient(135deg, #ff66c4, #ffde59);
+            box-shadow: 0 4px 15px rgba(255, 102, 196, 0.4);
+        }
+
+        .btn-alt:hover {
+            box-shadow: 0 6px 20px rgba(255, 102, 196, 0.6);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(18, 31, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .logo-group img {
+            height: 50px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)), url('hero_campus_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .assoc-text {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #ddd;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            background: rgba(0,0,0,0.6);
+            padding: 10px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            border: 1px solid var(--secondary);
+            box-shadow: 0 0 20px rgba(236, 167, 52, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        /* Section Layouts */
+        .section {
+            min-height: 100vh;
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(18, 31, 40, 0.85) 0%, rgba(18, 31, 40, 0.6) 100%);
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .section-title {
+            background: var(--secondary);
+            color: var(--dark);
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transform: rotate(-1deg);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        .desc-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .event-details {
+            background: rgba(0,0,0,0.4);
+            border-radius: 16px;
+            padding: 25px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .event-details h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .event-details ul {
+            list-style: none;
+        }
+
+        .event-details li {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .event-details li strong {
+            color: var(--secondary);
+            margin-right: 10px;
+            min-width: 120px;
+        }
+
+        .action-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .action-area h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .activities-banner {
+            padding: 80px 20px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #0a1116 0%, #121f28 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .activities-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at center, rgba(248,80,1,0.08) 0%, transparent 50%);
+            animation: rotateBg 15s linear infinite;
+            pointer-events: none;
+        }
+
+        .activities-title-text {
+            font-family: 'Outfit', sans-serif;
+            color: transparent;
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #f85001, #eca734, #ff6b6b, #f85001);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: gradientText 3s linear infinite;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 0;
+            cursor: default;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+        }
+        
+        .activities-title-text:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .activities-title-text::after {
+            content: '';
+            position: absolute;
+            width: 40%;
+            height: 4px;
+            bottom: -15px;
+            left: 30%;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: all 0.4s ease;
+        }
+        
+        .activities-title-text:hover::after {
+            width: 100%;
+            left: 0;
+            background: var(--secondary);
+            box-shadow: 0 0 20px rgba(236, 167, 52, 0.6);
+        }
+
+        @keyframes rotateBg {
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes gradientText {
+            to { background-position: 200% center; }
+        }
+
+        /* Specific Sections */
+        #wall { background-image: url('photo_wall_commitment.jpg'); }
+        #cleanliness { background-image: url('photo_cleanliness.jpg'); }
+        #zero-waste { background-image: url('photo_mess.png'); }
+        #green-tech { background-image: url('photo_greentech.png'); }
+        #outreach { background-image: url('photo_outreach.png'); }
+
+        /* Alternating layouts */
+        .section:nth-child(even) .grid-layout {
+            grid-template-columns: 1fr 1.5fr;
+        }
+        
+        .section:nth-child(even) .action-area {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1116;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(236, 167, 52, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(236, 167, 52, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 167, 52, 0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .grid-layout, .section:nth-child(even) .grid-layout {
+                grid-template-columns: 1fr;
+            }
+            .section:nth-child(even) .action-area {
+                grid-row: 2;
+            }
+            .hero-title { font-size: 3.5rem; }
+            .hero-subtitle { font-size: 1.5rem; padding: 10px 20px; }
+            .section-label { font-size: 2.5rem; }
+            .activities-title-text { font-size: 3.5rem; }
+            .glass-panel { padding: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px; flex-direction: column; gap: 10px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .nav-links a { font-size: 0.8rem; }
+            .logo-group img { height: 40px; }
+            .hero-title { font-size: 2.2rem; margin-top: 20px; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .assoc-text { font-size: 0.9rem; }
+            .hero-content img { height: 60px !important; }
+            .activities-title-text { font-size: 2.5rem; letter-spacing: 2px; }
+            .activities-banner { padding: 60px 15px 40px; }
+            .event-details li { flex-direction: column; }
+            .section { padding: 120px 5% 60px; }
+            .section-title { font-size: 1.5rem; padding: 10px 20px; }
+            .glass-panel { padding: 20px; }
+            .desc-text { font-size: 1rem; }
+            .btn { padding: 12px 25px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-group">
+            <img src="logo_bits.png" alt="BITS Pilani">
+            <img src="logo_nss.png" alt="NSS">
+        </div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#cleanliness">Cleanliness Drive</a>
+            <a href="#wall">Wall of Commitment</a>
+            <a href="#zero-waste">Zero Waste</a>
+            <a href="#green-tech">Green Tech</a>
+            <a href="#outreach">Outreach</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <div class="assoc-text">IN ASSOCIATION WITH</div>
+            <img src="logo_rh.png" alt="Research Heights" style="height: 100px; margin-bottom: 20px; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+            <h1 class="hero-title">BHARAT ENVIRONMENT<br>PROGRAM</h1>
+            <div class="hero-subtitle">EARTH WEEK (April 22nd- 29th, 2026)</div>
+        </div>
+    </section>
+
+    <!-- Combined Title for Activities -->
+    <div class="activities-banner">
+        <h2 class="activities-title-text">OUR ACTIVITIES</h2>
+    </div>
+
+    <!-- Cleanliness Drive -->
+    <section id="cleanliness" class="section">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">CLEANLINESS DRIVE</h2>
+            </div>
+            
+            <div class="grid-layout">
+                <div class="glass-panel action-area">
+                    <h4>Take Direct Action</h4>
+                    <p>Help us actively sweep, clear, and transform our campus into a zero-plastic zone!</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfs5NEbFu0KH3tk7SpIJBuUKzeXb6rNohjOLkor-uFOo98FIA/viewform?usp=header" target="_blank" class="btn btn-alt">Click here to Participate</a>
+                </div>
+
+                <div class="glass-panel">
+                    <p class="desc-text">
+                        Roll up your sleeves and join the on-the-ground effort to beautify our surroundings! Our vision for a sustainable, plastic-free campus starts with direct action, and we rely on the energy and physical involvement of our volunteers to make a real impact.
+                    </p>
+                    <p class="desc-text">
+                        We will gather as a community at the SAC early in the morning before breaking into volunteer squads and scattering across key campus zones. Together, we will directly tackle litter and restore our shared spaces. This is a completely hands-on way to make an immediate, visible difference in our local environment and take a firm stand for a cleaner, greener campus. Grab a friend, step outside, and let's put our commitment into practice.
+                    </p>
+                    
+                    <div class="event-details">
+                        <h3>EVENT DETAILS:</h3>
+                        <ul>
+                            <li><strong>Date:</strong> Thursday, April 23, 2026</li>
+                            <li><strong>Time:</strong> 7:00 AM – 8:30 AM</li>
+                            <li><strong>Assembly Point:</strong> SAC (Student Activity Centre)</li>
+                            <li><strong>Your Mission:</strong> Help us actively sweep, clear, and transform our campus into a zero-plastic zone!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wall of Commitment -->
+    <section id="wall" class="section">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">THE WALL OF COMMITMENT</h2>
+            </div>
+            
+            <div class="grid-layout">
+                <div class="glass-panel" style="grid-column: 1 / -1;">
+                    <p class="desc-text">
+                        Step up and make your sustainability promise visible! We are transforming the walls of the SAC into a living canvas for our campus community. A large, dedicated chart will be placed directly on the SAC wall, and we invite everyone to come down, physically write out a personal pledge for the environment, and sign their name to make it official.
+                    </p>
+                    <p class="desc-text">
+                        This is a hands-on opportunity to leave your mark. Whether your promise is to reduce plastic use, save water, or minimize food waste, your signature will join hundreds of others in a powerful, public display of our shared dedication to a greener campus. Volunteers will be stationed at the wall throughout the day to guide participants and keep the momentum going.
+                    </p>
+                    
+                    <div class="event-details" style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3>EVENT DETAILS:</h3>
+                            <ul>
+                                <li><strong>Date:</strong> Thursday, April 23, 2026</li>
+                                <li><strong>Time:</strong> 6:00 AM – 10:00 PM</li>
+                                <li><strong>Venue:</strong> Walls of the SAC (Student Activity Centre)</li>
+                            </ul>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3 style="color: var(--secondary);">YOUR MISSION:</h3>
+                            <p style="font-size: 1.1rem; line-height: 1.6;">Show up, write your sustainability promise, and sign your name to make a lasting commitment to a greener campus!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mess Zero Waste Campaign -->
+    <section id="zero-waste" class="section">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">MESS ZERO WASTE CAMPAIGN</h2>
+            </div>
+            
+            <div class="grid-layout">
+                <div class="glass-panel" style="grid-column: 1 / -1;">
+                    <p class="desc-text">
+                        Let's tackle food waste together! A truly sustainable campus requires mindful habits, and this campaign aims to bring that important message to every corner of our community through a high-visibility awareness drive. Over the course of two days, our dedicated volunteer teams will be physically blanketing high-traffic areas across the entire campus with informative posters.
+                    </p>
+                    <p class="desc-text">
+                        By placing these strong visual reminders everywhere we walk, study, and eat, we are making sure the message of portion control and waste reduction reaches everyone. These posters will serve as constant, daily reminders to build a culture of sustainability. Keep an eye out for them around campus, and join us in making sure we only take what we need and eat what we take!
+                    </p>
+                    
+                    <div class="event-details" style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3>EVENT DETAILS:</h3>
+                            <ul>
+                                <li><strong>Dates:</strong> Thu, April 23 & Fri, April 24, 2026</li>
+                                <li><strong>Venue:</strong> High-visibility areas across campus</li>
+                            </ul>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3 style="color: var(--secondary);">YOUR MISSION:</h3>
+                            <p>Let the posters be your daily reminder to be mindful of your portions and help us achieve a zero-waste dining experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Green Tech One-Slide Challenge -->
+    <section id="green-tech" class="section">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">GREEN TECH ONE-SLIDE CHALLENGE</h2>
+            </div>
+            
+            <div class="grid-layout">
+                <div class="glass-panel">
+                    <p class="desc-text">
+                        Pitch your most innovative sustainability idea using just a single slide! In this rapid-fire pitch competition, you will have just one slide to showcase your best green tech concept or sustainability solution to our panel of judges.
+                    </p>
+                    <p class="desc-text">
+                        We are bringing the audience and speakers together for live, face-to-face presentations and energetic discussions about the future of green technology. Bring your A-game and your best ideas, because the top two pitches will walk away with exciting cash prizes! Don't worry if you don't take the top spots—everyone who steps up to present will receive an official participation certificate to recognize their contribution to our campus's green future.
+                    </p>
+                    
+                    <div class="event-details">
+                        <h3>EVENT DETAILS:</h3>
+                        <ul>
+                            <li><strong>Date:</strong> Saturday, April 25, 2026</li>
+                            <li><strong>Time:</strong> 7:00 PM – 8:00 PM</li>
+                            <li><strong>Venue:</strong> To be announced shortly</li>
+                            <li><strong>Prizes:</strong> Exciting cash prizes for 1st & 2nd place! (Participation certificates for all presenters)</li>
+                            <li><strong>Your Mission:</strong> Craft your single most powerful slide, perfect your pitch, and get ready to impress the judges!</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="glass-panel action-area">
+                    <h4>Got a Game-Changing Idea?</h4>
+                    <p>Showcase your best green tech concept and win exciting prizes.</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdVmfuCSm861FjCX5pcczngrSAQ891OPcwRq40GDevmpPH0mw/viewform?usp=header" target="_blank" class="btn">Click here to Participate</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Outreach Program -->
+    <section id="outreach" class="section">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">EDUCATIONAL OUTREACH PROGRAM</h2>
+            </div>
+            
+            <div class="grid-layout">
+                <div class="glass-panel action-area">
+                    <h4>Inspire the Next Gen</h4>
+                    <p>Connect with students, lead energetic activities, and inspire young minds to go green!</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdF2L7A6zofuUcWSPzhiDlwTaHgWqo5L2N-Gr2z28pBMaJwKw/viewform?usp=header" target="_blank" class="btn btn-alt">Click here to Participate</a>
+                </div>
+
+                <div class="glass-panel">
+                    <p class="desc-text">
+                        This is the heart of our community engagement! We believe that true sustainability starts with the next generation, which is why we are taking our environmental message directly to the community.
+                    </p>
+                    <p class="desc-text">
+                        Our volunteer team will be visiting the Government School in Pothaipalli for a morning of meaningful connection and learning. We will be stepping away from traditional lectures and instead using fun, interactive games and engaging activities to teach the students about core sustainability concepts. It is all about sparking a lifelong interest in protecting our environment while having a great time together. Join us in making a positive, grassroots impact in our local community.
+                    </p>
+                    
+                    <div class="event-details">
+                        <h3>EVENT DETAILS:</h3>
+                        <ul>
+                            <li><strong>Date:</strong> Friday, April 24, 2026</li>
+                            <li><strong>Time:</strong> 10:00 AM – 12:00 PM</li>
+                            <li><strong>Venue:</strong> Government School, Pothaipalli</li>
+                            <li><strong>Your Mission:</strong> Connect with the students, lead energetic activities, and inspire the young minds of our community to go green!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Bharat Environment Program. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #888;">Designed for Earth Week 2026</p>
+    </footer>
+
+</body>
+</html>
